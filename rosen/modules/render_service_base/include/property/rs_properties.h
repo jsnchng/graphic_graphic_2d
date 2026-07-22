@@ -873,6 +873,7 @@ public:
     }
 
     bool HasHarmonium() const;
+    bool HasHalo() const;
     bool HasSpatialGlassEffect() const;
 
     void SetUseEffect(bool useEffect);
@@ -1123,6 +1124,7 @@ private:
     bool needHwcFilter_ = false;
     bool needForceSubmit_ = false;
     bool hasHarmonium_ = false;
+    bool hasHalo_ = false;
     bool hasSpatialGlassEffect_ = false;
     bool useUnion_ = false;
     float gravityPullStrength_ = 0.0f;

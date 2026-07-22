@@ -179,6 +179,30 @@ DECLARE_SHADER(HarmoniumEffect, HARMONIUM_EFFECT,
     ADD_PROPERTY_TAG(HarmoniumEffect, Fraction)
 );
 
+DECLARE_SHADER(HaloEffect, HALO_EFFECT,
+    ADD_PROPERTY_TAG(HaloEffect, Mask),
+    ADD_PROPERTY_TAG(HaloEffect, MaskClock),
+    ADD_PROPERTY_TAG(HaloEffect, MaskProgress),
+    ADD_PROPERTY_TAG(HaloEffect, UseEffectMask),
+    ADD_PROPERTY_TAG(HaloEffect, TintColor),
+    ADD_PROPERTY_TAG(HaloEffect, RipplePosition),
+    ADD_PROPERTY_TAG(HaloEffect, RippleProgress),
+    ADD_PROPERTY_TAG(HaloEffect, DistortProgress),
+    ADD_PROPERTY_TAG(HaloEffect, DistortFactor),
+    ADD_PROPERTY_TAG(HaloEffect, ReflectionFactor),
+    ADD_PROPERTY_TAG(HaloEffect, RefractionFactor),
+    ADD_PROPERTY_TAG(HaloEffect, MaterialFactor),
+    ADD_PROPERTY_TAG(HaloEffect, CornerRadius),
+    ADD_PROPERTY_TAG(HaloEffect, Rate),
+    ADD_PROPERTY_TAG(HaloEffect, LightUpDegree),
+    ADD_PROPERTY_TAG(HaloEffect, CubicCoeff),
+    ADD_PROPERTY_TAG(HaloEffect, QuadCoeff),
+    ADD_PROPERTY_TAG(HaloEffect, Saturation),
+    ADD_PROPERTY_TAG(HaloEffect, PosRGB),
+    ADD_PROPERTY_TAG(HaloEffect, NegRGB),
+    ADD_PROPERTY_TAG(HaloEffect, Fraction)
+);
+
 DECLARE_SHADER(AIBarGlow, AIBAR_GLOW,
     ADD_PROPERTY_TAG(AIBarGlow, LTWH),
     ADD_PROPERTY_TAG(AIBarGlow, StretchFactor),

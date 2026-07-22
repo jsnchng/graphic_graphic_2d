@@ -58,6 +58,10 @@ static std::unordered_map<RSNGEffectType, ShaderCreator> creatorLUT = {
             return std::make_shared<RSNGRenderHarmoniumEffect>();
         }
     },
+    {RSNGEffectType::HALO_EFFECT, [] {
+            return std::make_shared<RSNGRenderHaloEffect>();
+        }
+    },
     {RSNGEffectType::LIGHT_CAVE, [] {
             return std::make_shared<RSNGRenderLightCave>();
         }
@@ -230,11 +234,16 @@ void RSNGRenderShaderHelper::SetCornerRadius(const std::shared_ptr<RSNGRenderSha
             auto harmoniumEffect = std::static_pointer_cast<RSNGRenderHarmoniumEffect>(current);
             harmoniumEffect->Setter<HarmoniumEffectCornerRadiusRenderTag>(cornerRadius);
         }
+        if (current->GetType() == RSNGEffectType::HALO_EFFECT) {
+            auto haloEffect = std::static_pointer_cast<RSNGRenderHaloEffect>(current);
+            haloEffect->Setter<HaloEffectCornerRadiusRenderTag>(cornerRadius);
+        }
         current =  current->nextEffect_;
     }
 }
 
-std::shared_ptr<RSPaintFilterCanvas::CachedEffectData> RSNGRenderShaderHelper::GetCachedBlurImage(Drawing::Canvas* canvas)
+std::shared_ptr<RSPaintFilterCanvas::CachedEffectData> RSNGRenderShaderHelper::GetCachedBlurImage(
+    Drawing::Canvas* canvas)
 {
     auto paintFilterCanvas = static_cast<RSPaintFilterCanvas*>(canvas);
     const auto& effectData = paintFilterCanvas->GetEffectData();

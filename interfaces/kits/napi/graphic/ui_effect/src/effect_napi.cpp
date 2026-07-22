@@ -123,6 +123,7 @@ napi_value EffectNapi::CreateEffect(napi_env env, napi_callback_info info)
         DECLARE_NAPI_FUNCTION("borderLight", CreateBorderLight),
         DECLARE_NAPI_FUNCTION("colorGradient", CreateColorGradientEffect),
         DECLARE_NAPI_FUNCTION("liquidMaterial", CreateHarmoniumEffect),
+        DECLARE_NAPI_FUNCTION("haloEffect", CreateHaloEffect),
         DECLARE_NAPI_FUNCTION("frostedGlass", CreateFrostedGlassEffect),
         DECLARE_NAPI_FUNCTION("distortionCollapse", CreateDistortionCollapseEffect),
     };
@@ -572,6 +573,111 @@ bool ParseHarmoniumEffectPara(napi_env env, napi_value jsObject, HarmoniumEffect
 }
 
 bool ParseHarmoniumSelectablePara(napi_env env, napi_value jsObject, HarmoniumEffectPara* para)
+{
+    double val;
+    Vector3f tmpVector3;
+    int parseTimes = 0;
+
+    if (ParseJsDoubleValue(env, jsObject, "rate", val)) {
+        para->SetRate(static_cast<float>(val));
+        parseTimes++;
+    }
+
+    if (ParseJsDoubleValue(env, jsObject, "lightUpDegree", val)) {
+        para->SetLightUpDegree(static_cast<float>(val));
+        parseTimes++;
+    }
+
+    if (ParseJsDoubleValue(env, jsObject, "cubicCoeff", val)) {
+        para->SetCubicCoeff(static_cast<float>(val));
+        parseTimes++;
+    }
+
+    if (ParseJsDoubleValue(env, jsObject, "quadCoeff", val)) {
+        para->SetQuadCoeff(static_cast<float>(val));
+        parseTimes++;
+    }
+
+    if (ParseJsDoubleValue(env, jsObject, "saturation", val)) {
+        para->SetSaturation(static_cast<float>(val));
+        parseTimes++;
+    }
+
+    if (ParseJsVec3Value(env, jsObject, "posRgb", tmpVector3)) {
+        para->SetPosRGB(tmpVector3);
+        parseTimes++;
+    }
+
+    if (ParseJsVec3Value(env, jsObject, "negRgb", tmpVector3)) {
+        para->SetNegRGB(tmpVector3);
+        parseTimes++;
+    }
+
+    if (ParseJsDoubleValue(env, jsObject, "fraction", val)) {
+        para->SetFraction(static_cast<float>(val));
+        parseTimes++;
+    }
+
+    return (parseTimes == NUM_8);
+}
+
+bool ParseHaloEffectPara(napi_env env, napi_value jsObject, HaloEffectPara* para)
+{
+    double val;
+    std::vector<Vector2f> tmpVector;
+    Vector4f tmpVector4;
+    int parseTimes = 0;
+    bool enableVal = false;
+
+    if (ParseJsBoolValue(env, jsObject, "enable", enableVal)) {
+        para->SetEnable(static_cast<bool>(enableVal));
+        parseTimes++;
+    }
+
+    if (ParseJsDoubleValue(env, jsObject, "distortProgress", val)) {
+        para->SetDistortProgress(static_cast<float>(val));
+        parseTimes++;
+    }
+
+    if (ParseJsDoubleValue(env, jsObject, "rippleProgress", val)) {
+        para->SetRippleProgress(static_cast<float>(val));
+        parseTimes++;
+    }
+
+    if (ParseJsDoubleValue(env, jsObject, "materialFactor", val)) {
+        para->SetMaterialFactor(static_cast<float>(val));
+        parseTimes++;
+    }
+
+    if (ParseJsDoubleValue(env, jsObject, "distortFactor", val)) {
+        para->SetDistortFactor(static_cast<float>(val));
+        parseTimes++;
+    }
+
+    if (ParseJsDoubleValue(env, jsObject, "reflectionFactor", val)) {
+        para->SetReflectionFactor(static_cast<float>(val));
+        parseTimes++;
+    }
+
+    if (ParseJsDoubleValue(env, jsObject, "refractionFactor", val)) {
+        para->SetRefractionFactor(static_cast<float>(val));
+        parseTimes++;
+    }
+
+    if (ParseJsVec4Value(env, jsObject, "tintColor", tmpVector4)) {
+        para->SetTintColor(tmpVector4);
+        parseTimes++;
+    }
+
+    if (ParseJsVectorValue(env, jsObject, "ripplePosition", tmpVector)) {
+        para->SetRipplePosition(tmpVector);
+        parseTimes++;
+    }
+
+    return (parseTimes == NUM_9);
+}
+
+bool ParseHaloSelectablePara(napi_env env, napi_value jsObject, HaloEffectPara* para)
 {
     double val;
     Vector3f tmpVector3;
@@ -1194,6 +1300,60 @@ napi_value EffectNapi::CreateHarmoniumEffect(napi_env env, napi_callback_info in
         UIEFFECT_LOG_E("EffectNapi CreateHarmoniumEffect napi_unwrap fail"));
     visualEffectObj->AddPara(para);
     API_STATS_HISTOGRAM("Arkgraphics2d.UIEffect.liquidMaterial", 1);
+    return thisVar;
+}
+
+napi_value EffectNapi::CreateHaloEffect(napi_env env, napi_callback_info info)
+{
+    if (!UIEffectNapiUtils::IsSystemApp()) {
+        UIEFFECT_LOG_E("CreateHaloEffect failed, is not system app");
+        napi_throw_error(env, std::to_string(ERR_NOT_SYSTEM_APP).c_str(),
+            "EffectNapi CreateHaloEffect failed, is not system app");
+        return nullptr;
+    }
+    static const size_t maxArgc = NUM_4;
+    static const size_t minArgc = NUM_2;
+    static const size_t requireArgc = NUM_4;
+    size_t realArgc = NUM_4;
+    napi_value result = nullptr;
+    napi_get_undefined(env, &result);
+    napi_status status;
+    napi_value argv[requireArgc] = {0};
+    napi_value thisVar = nullptr;
+    UIEFFECT_JS_ARGS(env, info, status, realArgc, argv, thisVar);
+    UIEFFECT_NAPI_CHECK_RET_D(status == napi_ok && minArgc <= realArgc && realArgc <= maxArgc, nullptr,
+        UIEFFECT_LOG_E("EffectNapi CreateHaloEffect parsing input fail"));
+
+    std::shared_ptr<HaloEffectPara> para = std::make_shared<HaloEffectPara>();
+    UIEFFECT_NAPI_CHECK_RET_D(ParseHaloEffectPara(env, argv[0], para.get()), nullptr,
+        UIEFFECT_LOG_E("EffectNapi CreateHaloEffect fail"));
+
+    Mask* useEffectMask = nullptr;
+    status = napi_unwrap(env, argv[NUM_1], reinterpret_cast<void**>(&useEffectMask));
+    UIEFFECT_NAPI_CHECK_RET_D(status == napi_ok && useEffectMask != nullptr, nullptr,
+        UIEFFECT_LOG_E("EffectNapi CreateHaloEffect useEffectMask napi_unwrap fail"));
+    para->SetUseEffectMask(useEffectMask->GetMaskPara());
+
+    if (realArgc >= NUM_3) {
+        Mask* mask = nullptr;
+        if (napi_unwrap(env, argv[NUM_2], reinterpret_cast<void**>(&mask)) == napi_ok && mask != nullptr) {
+            para->SetMask(mask->GetMaskPara());
+        }
+    }
+
+    // parse selectable para
+    if (realArgc == NUM_4) {
+        if (!ParseHaloSelectablePara(env, argv[NUM_3], para.get())) {
+            UIEFFECT_LOG_E("EffectNapi CreateHaloEffect fail");
+        }
+    }
+
+    VisualEffect* visualEffectObj = nullptr;
+    status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&visualEffectObj));
+    UIEFFECT_NAPI_CHECK_RET_D(status == napi_ok && visualEffectObj != nullptr, nullptr,
+        UIEFFECT_LOG_E("EffectNapi CreateHaloEffect napi_unwrap fail"));
+    visualEffectObj->AddPara(para);
+    API_STATS_HISTOGRAM("Arkgraphics2d.UIEffect.haloEffect", 1);
     return thisVar;
 }
 

@@ -4793,6 +4793,11 @@ bool RSProperties::HasHarmonium() const
     return hasHarmonium_;
 }
 
+bool RSProperties::HasHalo() const
+{
+    return hasHalo_;
+}
+
 bool RSProperties::HasSpatialGlassEffect() const
 {
     return hasSpatialGlassEffect_;
@@ -5899,6 +5904,9 @@ std::string RSProperties::Dump() const
     if (HasHarmonium()) {
         dumpInfo.append(", HasHarmonium[true]");
     }
+    if (HasHalo()) {
+        dumpInfo.append(", HasHalo[true]");
+    }
 
     // Gray Scale
     ret = memset_s(buffer, UINT8_MAX, 0, UINT8_MAX);
@@ -6192,6 +6200,7 @@ void RSProperties::UpdateFilter()
     // If new effects are added, it is necessary to assess whether they can partial render,
     // and update NeedDisabledPartialRender.
     needFilter_ = GetBackgroundFilter() != nullptr || GetFilter() != nullptr || GetUseEffect() || HasHarmonium() ||
+                  HasHalo() ||
                   IsLightUpEffectValid() || IsDynamicLightUpValid() || GetGreyCoef().has_value() ||
                   GetLinearGradientBlurPara() != nullptr || IsDynamicDimValid() ||
                   GetShadowColorStrategy() != SHADOW_COLOR_STRATEGY::COLOR_STRATEGY_NONE ||
@@ -6227,7 +6236,8 @@ bool RSProperties::DisableHWCForFilter() const
         (GetForegroundFilterCache() != nullptr &&
         GetForegroundFilterCache()->GetFilterType() != RSFilter::HDR_UI_BRIGHTNESS) ||
         IsWaterRippleValid() || GetNeedDrawBehindWindow() || GetMask() || GetColorFilter() != nullptr ||
-        localMagnificationCap_ || !GetPixelStretch().IsZero() || HasHarmonium() || HasSpatialGlassEffect() ||
+        localMagnificationCap_ || !GetPixelStretch().IsZero() || HasHarmonium() || HasHalo() ||
+        HasSpatialGlassEffect() ||
         GetMaterialFilter() != nullptr;
 }
 
@@ -6455,9 +6465,13 @@ void RSProperties::SetBackgroundNGShader(const std::shared_ptr<RSNGRenderShaderB
     SetDirty();
     contentDirty_ = true;
     hasHarmonium_ = false;
+    hasHalo_ = false;
     const auto& bgNGRenderShader_ = GetBackgroundNGShader();
     if (bgNGRenderShader_ && bgNGRenderShader_->ContainsType(RSNGEffectType::HARMONIUM_EFFECT)) {
         hasHarmonium_ = true;
+    }
+    if (bgNGRenderShader_ && bgNGRenderShader_->ContainsType(RSNGEffectType::HALO_EFFECT)) {
+        hasHalo_ = true;
     }
     if (renderShader != nullptr && renderShader->ContainsType(RSNGEffectType::FROSTED_GLASS_EFFECT)) {
         filterNeedUpdate_ = true;

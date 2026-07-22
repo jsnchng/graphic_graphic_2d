@@ -3634,7 +3634,8 @@ void RSRenderNode::UpdateEffectRegion(std::optional<Drawing::RectI>& region, boo
         return;
     }
     const auto& property = GetRenderProperties();
-    if (!isForced && !property.GetUseEffect() && !property.HasHarmonium() && !property.HasSpatialGlassEffect()) {
+    if (!isForced && !property.GetUseEffect() && !property.HasHarmonium() && !property.HasHalo() &&
+        !property.HasSpatialGlassEffect()) {
         return;
     }
 
@@ -4345,7 +4346,7 @@ void RSRenderNode::UpdateVisibleFilterChild(RSRenderNode& childNode)
 void RSRenderNode::UpdateVisibleEffectChild(RSRenderNode& childNode)
 {
     if (childNode.GetRenderProperties().GetUseEffect() || childNode.GetRenderProperties().HasHarmonium() ||
-        childNode.GetRenderProperties().HasSpatialGlassEffect()) {
+        childNode.GetRenderProperties().HasHalo() || childNode.GetRenderProperties().HasSpatialGlassEffect()) {
         visibleEffectChild_.emplace(childNode.GetId());
     }
     auto& childEffectNodes = childNode.GetVisibleEffectChild();

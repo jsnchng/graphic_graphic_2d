@@ -20,6 +20,7 @@
 #include "ui_effect/effect/include/border_light_effect_para.h"
 #include "ui_effect/effect/include/color_gradient_effect_para.h"
 #include "ui_effect/effect/include/frosted_glass_effect_para.h"
+#include "ui_effect/effect/include/halo_effect_para.h"
 #include "ui_effect/effect/include/harmonium_effect_para.h"
 
 namespace OHOS {
@@ -54,6 +55,10 @@ static std::unordered_map<RSNGEffectType, ShaderCreator> creatorLUT = {
     },
     {RSNGEffectType::HARMONIUM_EFFECT, [] {
             return std::make_shared<RSNGHarmoniumEffect>();
+        }
+    },
+    {RSNGEffectType::HALO_EFFECT, [] {
+            return std::make_shared<RSNGHaloEffect>();
         }
     },
     {RSNGEffectType::BORDER_LIGHT, [] {
@@ -276,6 +281,41 @@ std::shared_ptr<RSNGShaderBase> ConvertHarmoniumEffectPara(std::shared_ptr<Visua
     return harmoniumEffect;
 }
 
+std::shared_ptr<RSNGShaderBase> ConvertHaloEffectPara(std::shared_ptr<VisualEffectPara> effectPara)
+{
+    auto effect = RSNGShaderBase::Create(RSNGEffectType::HALO_EFFECT);
+    if (effect == nullptr || effectPara == nullptr) {
+        ROSEN_LOGE("ConvertHaloEffectPara effect or effectPara is nullptr");
+        return nullptr;
+    }
+    auto haloEffect = std::static_pointer_cast<RSNGHaloEffect>(effect);
+    auto haloEffectPara = std::static_pointer_cast<HaloEffectPara>(effectPara);
+    if (!haloEffectPara->GetEnable()) {
+        ROSEN_LOGE("ConvertHaloEffectPara enable is false");
+        return nullptr;
+    }
+    haloEffect->Setter<HaloEffectMaskTag>(RSNGMaskBase::Create(haloEffectPara->GetMask()));
+    haloEffect->Setter<HaloEffectUseEffectMaskTag>(RSNGMaskBase::Create(
+        haloEffectPara->GetUseEffectMask()));
+    haloEffect->Setter<HaloEffectRipplePositionTag>(haloEffectPara->GetRipplePosition());
+    haloEffect->Setter<HaloEffectRippleProgressTag>(haloEffectPara->GetRippleProgress());
+    haloEffect->Setter<HaloEffectTintColorTag>(haloEffectPara->GetTintColor());
+    haloEffect->Setter<HaloEffectDistortProgressTag>(haloEffectPara->GetDistortProgress());
+    haloEffect->Setter<HaloEffectDistortFactorTag>(haloEffectPara->GetDistortFactor());
+    haloEffect->Setter<HaloEffectReflectionFactorTag>(haloEffectPara->GetReflectionFactor());
+    haloEffect->Setter<HaloEffectRefractionFactorTag>(haloEffectPara->GetRefractionFactor());
+    haloEffect->Setter<HaloEffectMaterialFactorTag>(haloEffectPara->GetMaterialFactor());
+    haloEffect->Setter<HaloEffectRateTag>(haloEffectPara->GetRate());
+    haloEffect->Setter<HaloEffectLightUpDegreeTag>(haloEffectPara->GetLightUpDegree());
+    haloEffect->Setter<HaloEffectCubicCoeffTag>(haloEffectPara->GetCubicCoeff());
+    haloEffect->Setter<HaloEffectQuadCoeffTag>(haloEffectPara->GetQuadCoeff());
+    haloEffect->Setter<HaloEffectSaturationTag>(haloEffectPara->GetSaturation());
+    haloEffect->Setter<HaloEffectPosRGBTag>(haloEffectPara->GetPosRGB());
+    haloEffect->Setter<HaloEffectNegRGBTag>(haloEffectPara->GetNegRGB());
+    haloEffect->Setter<HaloEffectFractionTag>(haloEffectPara->GetFraction());
+    return haloEffect;
+}
+
 std::shared_ptr<RSNGShaderBase> ConvertBorderLightPara(std::shared_ptr<VisualEffectPara> effectPara)
 {
     auto effect = RSNGShaderBase::Create(RSNGEffectType::BORDER_LIGHT);
@@ -298,6 +338,7 @@ static std::unordered_map<VisualEffectPara::ParaType, ShaderConvertor> convertor
     { VisualEffectPara::ParaType::COLOR_GRADIENT_EFFECT, ConvertColorGradientEffectPara },
     { VisualEffectPara::ParaType::BORDER_LIGHT_EFFECT, ConvertBorderLightPara },
     { VisualEffectPara::ParaType::HARMONIUM_EFFECT, ConvertHarmoniumEffectPara },
+    { VisualEffectPara::ParaType::HALO_EFFECT, ConvertHaloEffectPara },
     { VisualEffectPara::ParaType::FROSTED_GLASS_EFFECT, ConvertFrostedGlassEffectPara },
 };
 
