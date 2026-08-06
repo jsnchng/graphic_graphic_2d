@@ -4793,9 +4793,9 @@ bool RSProperties::HasHarmonium() const
     return hasHarmonium_;
 }
 
-bool RSProperties::HasCelia() const
+bool RSProperties::HasCeliaBall() const
 {
-    return hasCelia_;
+    return hasCeliaBall_;
 }
 
 bool RSProperties::HasSpatialGlassEffect() const
@@ -5904,8 +5904,8 @@ std::string RSProperties::Dump() const
     if (HasHarmonium()) {
         dumpInfo.append(", HasHarmonium[true]");
     }
-    if (HasCelia()) {
-        dumpInfo.append(", HasCelia[true]");
+    if (HasCeliaBall()) {
+        dumpInfo.append(", HasCeliaBall[true]");
     }
 
     // Gray Scale
@@ -6200,7 +6200,7 @@ void RSProperties::UpdateFilter()
     // If new effects are added, it is necessary to assess whether they can partial render,
     // and update NeedDisabledPartialRender.
     needFilter_ = GetBackgroundFilter() != nullptr || GetFilter() != nullptr || GetUseEffect() || HasHarmonium() ||
-                  HasCelia() ||
+                  HasCeliaBall() ||
                   IsLightUpEffectValid() || IsDynamicLightUpValid() || GetGreyCoef().has_value() ||
                   GetLinearGradientBlurPara() != nullptr || IsDynamicDimValid() ||
                   GetShadowColorStrategy() != SHADOW_COLOR_STRATEGY::COLOR_STRATEGY_NONE ||
@@ -6236,7 +6236,7 @@ bool RSProperties::DisableHWCForFilter() const
         (GetForegroundFilterCache() != nullptr &&
         GetForegroundFilterCache()->GetFilterType() != RSFilter::HDR_UI_BRIGHTNESS) ||
         IsWaterRippleValid() || GetNeedDrawBehindWindow() || GetMask() || GetColorFilter() != nullptr ||
-        localMagnificationCap_ || !GetPixelStretch().IsZero() || HasHarmonium() || HasCelia() ||
+        localMagnificationCap_ || !GetPixelStretch().IsZero() || HasHarmonium() || HasCeliaBall() ||
         HasSpatialGlassEffect() ||
         GetMaterialFilter() != nullptr;
 }
@@ -6465,13 +6465,13 @@ void RSProperties::SetBackgroundNGShader(const std::shared_ptr<RSNGRenderShaderB
     SetDirty();
     contentDirty_ = true;
     hasHarmonium_ = false;
-    hasCelia_ = false;
+    hasCeliaBall_ = false;
     const auto& bgNGRenderShader_ = GetBackgroundNGShader();
     if (bgNGRenderShader_ && bgNGRenderShader_->ContainsType(RSNGEffectType::HARMONIUM_EFFECT)) {
         hasHarmonium_ = true;
     }
-    if (bgNGRenderShader_ && bgNGRenderShader_->ContainsType(RSNGEffectType::CELIA_EFFECT)) {
-        hasCelia_ = true;
+    if (bgNGRenderShader_ && bgNGRenderShader_->ContainsType(RSNGEffectType::CELIA_BALL_EFFECT)) {
+        hasCeliaBall_ = true;
     }
     if (renderShader != nullptr && renderShader->ContainsType(RSNGEffectType::FROSTED_GLASS_EFFECT)) {
         filterNeedUpdate_ = true;

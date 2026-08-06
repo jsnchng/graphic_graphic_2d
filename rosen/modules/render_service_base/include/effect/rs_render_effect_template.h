@@ -92,7 +92,7 @@ public:
             case RSNGEffectType::PARTICLE_ABLATION: return "ParticleAblation";
             case RSNGEffectType::COLOR_GRADIENT_EFFECT: return "ColorGradientEffect";
             case RSNGEffectType::HARMONIUM_EFFECT: return "HarmoniumEffect";
-            case RSNGEffectType::CELIA_EFFECT: return "CeliaEffect";
+            case RSNGEffectType::CELIA_BALL_EFFECT: return "CeliaBallEffect";
             case RSNGEffectType::SDF_UNION_OP_SHAPE: return "SDFUnionOpShape";
             case RSNGEffectType::SDF_SMOOTH_UNION_OP_SHAPE: return "SDFSmoothUnionOpShape";
             case RSNGEffectType::SDF_RRECT_SHAPE: return "SDFRRectShape";

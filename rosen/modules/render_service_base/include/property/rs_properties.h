@@ -873,7 +873,7 @@ public:
     }
 
     bool HasHarmonium() const;
-    bool HasCelia() const;
+    bool HasCeliaBall() const;
     bool HasSpatialGlassEffect() const;
 
     void SetUseEffect(bool useEffect);
@@ -1124,7 +1124,7 @@ private:
     bool needHwcFilter_ = false;
     bool needForceSubmit_ = false;
     bool hasHarmonium_ = false;
-    bool hasCelia_ = false;
+    bool hasCeliaBall_ = false;
     bool hasSpatialGlassEffect_ = false;
     bool useUnion_ = false;
     float gravityPullStrength_ = 0.0f;

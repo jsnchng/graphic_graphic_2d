@@ -58,8 +58,8 @@ static std::unordered_map<RSNGEffectType, ShaderCreator> creatorLUT = {
             return std::make_shared<RSNGRenderHarmoniumEffect>();
         }
     },
-    {RSNGEffectType::CELIA_EFFECT, [] {
-            return std::make_shared<RSNGRenderCeliaEffect>();
+    {RSNGEffectType::CELIA_BALL_EFFECT, [] {
+            return std::make_shared<RSNGRenderCeliaBallEffect>();
         }
     },
     {RSNGEffectType::LIGHT_CAVE, [] {
@@ -234,9 +234,9 @@ void RSNGRenderShaderHelper::SetCornerRadius(const std::shared_ptr<RSNGRenderSha
             auto harmoniumEffect = std::static_pointer_cast<RSNGRenderHarmoniumEffect>(current);
             harmoniumEffect->Setter<HarmoniumEffectCornerRadiusRenderTag>(cornerRadius);
         }
-        if (current->GetType() == RSNGEffectType::CELIA_EFFECT) {
-            auto celiaEffect = std::static_pointer_cast<RSNGRenderCeliaEffect>(current);
-            celiaEffect->Setter<CeliaEffectCornerRadiusRenderTag>(cornerRadius);
+        if (current->GetType() == RSNGEffectType::CELIA_BALL_EFFECT) {
+            auto celiaBallEffect = std::static_pointer_cast<RSNGRenderCeliaBallEffect>(current);
+            celiaBallEffect->Setter<CeliaBallEffectCornerRadiusRenderTag>(cornerRadius);
         }
         current =  current->nextEffect_;
     }

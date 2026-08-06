@@ -31,7 +31,7 @@
 #include "effect/include/visual_effect.h"
 #include "effect/include/visual_effect_para.h"
 
-#include "effect/include/celia_effect_para.h"
+#include "effect/include/celia_ball_effect_para.h"
 #include "effect/include/harmonium_effect_para.h"
 
 #include "mask/include/mask.h"
@@ -78,7 +78,7 @@ private:
         std::shared_ptr<ColorGradientEffectPara>& para, uint32_t arraySize);
     static float GetSpecialValue(napi_env env, napi_value argValue);
     static napi_value CreateHarmoniumEffect(napi_env env, napi_callback_info info);
-    static napi_value CreateCeliaEffect(napi_env env, napi_callback_info info);
+    static napi_value CreateCeliaBallEffect(napi_env env, napi_callback_info info);
     static napi_value CreateFrostedGlassEffect(napi_env env, napi_callback_info info);
     static bool FillFrostedGlassCommon(napi_env env, napi_value* argv, std::shared_ptr<FrostedGlassEffectPara>& para);
     static bool FillFrostedGlassBg(napi_env env, napi_value* argv, std::shared_ptr<FrostedGlassEffectPara>& para);

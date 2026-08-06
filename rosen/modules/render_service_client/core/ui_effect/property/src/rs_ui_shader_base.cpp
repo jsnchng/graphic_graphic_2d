@@ -20,7 +20,7 @@
 #include "ui_effect/effect/include/border_light_effect_para.h"
 #include "ui_effect/effect/include/color_gradient_effect_para.h"
 #include "ui_effect/effect/include/frosted_glass_effect_para.h"
-#include "ui_effect/effect/include/celia_effect_para.h"
+#include "ui_effect/effect/include/celia_ball_effect_para.h"
 #include "ui_effect/effect/include/harmonium_effect_para.h"
 
 namespace OHOS {
@@ -57,8 +57,8 @@ static std::unordered_map<RSNGEffectType, ShaderCreator> creatorLUT = {
             return std::make_shared<RSNGHarmoniumEffect>();
         }
     },
-    {RSNGEffectType::CELIA_EFFECT, [] {
-            return std::make_shared<RSNGCeliaEffect>();
+    {RSNGEffectType::CELIA_BALL_EFFECT, [] {
+            return std::make_shared<RSNGCeliaBallEffect>();
         }
     },
     {RSNGEffectType::BORDER_LIGHT, [] {
@@ -281,39 +281,39 @@ std::shared_ptr<RSNGShaderBase> ConvertHarmoniumEffectPara(std::shared_ptr<Visua
     return harmoniumEffect;
 }
 
-std::shared_ptr<RSNGShaderBase> ConvertCeliaEffectPara(std::shared_ptr<VisualEffectPara> effectPara)
+std::shared_ptr<RSNGShaderBase> ConvertCeliaBallEffectPara(std::shared_ptr<VisualEffectPara> effectPara)
 {
-    auto effect = RSNGShaderBase::Create(RSNGEffectType::CELIA_EFFECT);
+    auto effect = RSNGShaderBase::Create(RSNGEffectType::CELIA_BALL_EFFECT);
     if (effect == nullptr || effectPara == nullptr) {
-        ROSEN_LOGE("ConvertCeliaEffectPara effect or effectPara is nullptr");
+        ROSEN_LOGE("ConvertCeliaBallEffectPara effect or effectPara is nullptr");
         return nullptr;
     }
-    auto celiaEffect = std::static_pointer_cast<RSNGCeliaEffect>(effect);
-    auto celiaEffectPara = std::static_pointer_cast<CeliaEffectPara>(effectPara);
-    if (!celiaEffectPara->GetEnable()) {
-        ROSEN_LOGE("ConvertCeliaEffectPara enable is false");
+    auto celiaBallEffect = std::static_pointer_cast<RSNGCeliaBallEffect>(effect);
+    auto celiaBallEffectPara = std::static_pointer_cast<CeliaBallEffectPara>(effectPara);
+    if (!celiaBallEffectPara->GetEnable()) {
+        ROSEN_LOGE("ConvertCeliaBallEffectPara enable is false");
         return nullptr;
     }
-    celiaEffect->Setter<CeliaEffectMaskTag>(RSNGMaskBase::Create(celiaEffectPara->GetMask()));
-    celiaEffect->Setter<CeliaEffectUseEffectMaskTag>(RSNGMaskBase::Create(
-        celiaEffectPara->GetUseEffectMask()));
-    celiaEffect->Setter<CeliaEffectRipplePositionTag>(celiaEffectPara->GetRipplePosition());
-    celiaEffect->Setter<CeliaEffectRippleProgressTag>(celiaEffectPara->GetRippleProgress());
-    celiaEffect->Setter<CeliaEffectTintColorTag>(celiaEffectPara->GetTintColor());
-    celiaEffect->Setter<CeliaEffectDistortProgressTag>(celiaEffectPara->GetDistortProgress());
-    celiaEffect->Setter<CeliaEffectDistortFactorTag>(celiaEffectPara->GetDistortFactor());
-    celiaEffect->Setter<CeliaEffectReflectionFactorTag>(celiaEffectPara->GetReflectionFactor());
-    celiaEffect->Setter<CeliaEffectRefractionFactorTag>(celiaEffectPara->GetRefractionFactor());
-    celiaEffect->Setter<CeliaEffectMaterialFactorTag>(celiaEffectPara->GetMaterialFactor());
-    celiaEffect->Setter<CeliaEffectRateTag>(celiaEffectPara->GetRate());
-    celiaEffect->Setter<CeliaEffectLightUpDegreeTag>(celiaEffectPara->GetLightUpDegree());
-    celiaEffect->Setter<CeliaEffectCubicCoeffTag>(celiaEffectPara->GetCubicCoeff());
-    celiaEffect->Setter<CeliaEffectQuadCoeffTag>(celiaEffectPara->GetQuadCoeff());
-    celiaEffect->Setter<CeliaEffectSaturationTag>(celiaEffectPara->GetSaturation());
-    celiaEffect->Setter<CeliaEffectPosRGBTag>(celiaEffectPara->GetPosRGB());
-    celiaEffect->Setter<CeliaEffectNegRGBTag>(celiaEffectPara->GetNegRGB());
-    celiaEffect->Setter<CeliaEffectFractionTag>(celiaEffectPara->GetFraction());
-    return celiaEffect;
+    celiaBallEffect->Setter<CeliaBallEffectMaskTag>(RSNGMaskBase::Create(celiaBallEffectPara->GetMask()));
+    celiaBallEffect->Setter<CeliaBallEffectUseEffectMaskTag>(RSNGMaskBase::Create(
+        celiaBallEffectPara->GetUseEffectMask()));
+    celiaBallEffect->Setter<CeliaBallEffectRipplePositionTag>(celiaBallEffectPara->GetRipplePosition());
+    celiaBallEffect->Setter<CeliaBallEffectRippleProgressTag>(celiaBallEffectPara->GetRippleProgress());
+    celiaBallEffect->Setter<CeliaBallEffectTintColorTag>(celiaBallEffectPara->GetTintColor());
+    celiaBallEffect->Setter<CeliaBallEffectDistortProgressTag>(celiaBallEffectPara->GetDistortProgress());
+    celiaBallEffect->Setter<CeliaBallEffectDistortFactorTag>(celiaBallEffectPara->GetDistortFactor());
+    celiaBallEffect->Setter<CeliaBallEffectReflectionFactorTag>(celiaBallEffectPara->GetReflectionFactor());
+    celiaBallEffect->Setter<CeliaBallEffectRefractionFactorTag>(celiaBallEffectPara->GetRefractionFactor());
+    celiaBallEffect->Setter<CeliaBallEffectMaterialFactorTag>(celiaBallEffectPara->GetMaterialFactor());
+    celiaBallEffect->Setter<CeliaBallEffectRateTag>(celiaBallEffectPara->GetRate());
+    celiaBallEffect->Setter<CeliaBallEffectLightUpDegreeTag>(celiaBallEffectPara->GetLightUpDegree());
+    celiaBallEffect->Setter<CeliaBallEffectCubicCoeffTag>(celiaBallEffectPara->GetCubicCoeff());
+    celiaBallEffect->Setter<CeliaBallEffectQuadCoeffTag>(celiaBallEffectPara->GetQuadCoeff());
+    celiaBallEffect->Setter<CeliaBallEffectSaturationTag>(celiaBallEffectPara->GetSaturation());
+    celiaBallEffect->Setter<CeliaBallEffectPosRGBTag>(celiaBallEffectPara->GetPosRGB());
+    celiaBallEffect->Setter<CeliaBallEffectNegRGBTag>(celiaBallEffectPara->GetNegRGB());
+    celiaBallEffect->Setter<CeliaBallEffectFractionTag>(celiaBallEffectPara->GetFraction());
+    return celiaBallEffect;
 }
 
 std::shared_ptr<RSNGShaderBase> ConvertBorderLightPara(std::shared_ptr<VisualEffectPara> effectPara)
@@ -338,7 +338,7 @@ static std::unordered_map<VisualEffectPara::ParaType, ShaderConvertor> convertor
     { VisualEffectPara::ParaType::COLOR_GRADIENT_EFFECT, ConvertColorGradientEffectPara },
     { VisualEffectPara::ParaType::BORDER_LIGHT_EFFECT, ConvertBorderLightPara },
     { VisualEffectPara::ParaType::HARMONIUM_EFFECT, ConvertHarmoniumEffectPara },
-    { VisualEffectPara::ParaType::CELIA_EFFECT, ConvertCeliaEffectPara },
+    { VisualEffectPara::ParaType::CELIA_BALL_EFFECT, ConvertCeliaBallEffectPara },
     { VisualEffectPara::ParaType::FROSTED_GLASS_EFFECT, ConvertFrostedGlassEffectPara },
 };
 

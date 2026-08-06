@@ -150,7 +150,7 @@ enum class RSNGEffectType : int16_t {
     SPATIAL_POINT_LIGHT,
     SPATIAL_GLASS_EFFECT,
     MOTION_BLUR,
-    CELIA_EFFECT,
+    CELIA_BALL_EFFECT,
 };
 
 using RSNGEffectTypeUnderlying = std::underlying_type<RSNGEffectType>::type;
