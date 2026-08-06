@@ -12,8 +12,8 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-#ifndef UIEFFECT_EFFECT_HALO_EFFECT_PARA_H
-#define UIEFFECT_EFFECT_HALO_EFFECT_PARA_H
+#ifndef UIEFFECT_EFFECT_CELIA_EFFECT_PARA_H
+#define UIEFFECT_EFFECT_CELIA_EFFECT_PARA_H
 #include <iostream>
 
 #include "visual_effect_para.h"
@@ -22,13 +22,13 @@
 
 namespace OHOS {
 namespace Rosen {
-class HaloEffectPara : public VisualEffectPara {
+class CeliaEffectPara : public VisualEffectPara {
 public:
-    HaloEffectPara()
+    CeliaEffectPara()
     {
-        this->type_ = VisualEffectPara::ParaType::HALO_EFFECT;
+        this->type_ = VisualEffectPara::ParaType::CELIA_EFFECT;
     }
-    ~HaloEffectPara() override = default;
+    ~CeliaEffectPara() override = default;
 
     void SetMask(std::shared_ptr<MaskPara> mask)
     {
@@ -254,4 +254,4 @@ private:
 };
 } // namespace Rosen
 } // namespace OHOS
-#endif // UIEFFECT_EFFECT_HALO_EFFECT_PARA_H
+#endif // UIEFFECT_EFFECT_CELIA_EFFECT_PARA_H

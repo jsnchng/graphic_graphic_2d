@@ -123,7 +123,7 @@ napi_value EffectNapi::CreateEffect(napi_env env, napi_callback_info info)
         DECLARE_NAPI_FUNCTION("borderLight", CreateBorderLight),
         DECLARE_NAPI_FUNCTION("colorGradient", CreateColorGradientEffect),
         DECLARE_NAPI_FUNCTION("liquidMaterial", CreateHarmoniumEffect),
-        DECLARE_NAPI_FUNCTION("haloEffect", CreateHaloEffect),
+        DECLARE_NAPI_FUNCTION("celiaEffect", CreateCeliaEffect),
         DECLARE_NAPI_FUNCTION("frostedGlass", CreateFrostedGlassEffect),
         DECLARE_NAPI_FUNCTION("distortionCollapse", CreateDistortionCollapseEffect),
     };
@@ -621,7 +621,7 @@ bool ParseHarmoniumSelectablePara(napi_env env, napi_value jsObject, HarmoniumEf
     return (parseTimes == NUM_8);
 }
 
-bool ParseHaloEffectPara(napi_env env, napi_value jsObject, HaloEffectPara* para)
+bool ParseCeliaEffectPara(napi_env env, napi_value jsObject, CeliaEffectPara* para)
 {
     double val;
     std::vector<Vector2f> tmpVector;
@@ -677,7 +677,7 @@ bool ParseHaloEffectPara(napi_env env, napi_value jsObject, HaloEffectPara* para
     return (parseTimes == NUM_9);
 }
 
-bool ParseHaloSelectablePara(napi_env env, napi_value jsObject, HaloEffectPara* para)
+bool ParseCeliaSelectablePara(napi_env env, napi_value jsObject, CeliaEffectPara* para)
 {
     double val;
     Vector3f tmpVector3;
@@ -1303,12 +1303,12 @@ napi_value EffectNapi::CreateHarmoniumEffect(napi_env env, napi_callback_info in
     return thisVar;
 }
 
-napi_value EffectNapi::CreateHaloEffect(napi_env env, napi_callback_info info)
+napi_value EffectNapi::CreateCeliaEffect(napi_env env, napi_callback_info info)
 {
     if (!UIEffectNapiUtils::IsSystemApp()) {
-        UIEFFECT_LOG_E("CreateHaloEffect failed, is not system app");
+        UIEFFECT_LOG_E("CreateCeliaEffect failed, is not system app");
         napi_throw_error(env, std::to_string(ERR_NOT_SYSTEM_APP).c_str(),
-            "EffectNapi CreateHaloEffect failed, is not system app");
+            "EffectNapi CreateCeliaEffect failed, is not system app");
         return nullptr;
     }
     static const size_t maxArgc = NUM_4;
@@ -1322,16 +1322,16 @@ napi_value EffectNapi::CreateHaloEffect(napi_env env, napi_callback_info info)
     napi_value thisVar = nullptr;
     UIEFFECT_JS_ARGS(env, info, status, realArgc, argv, thisVar);
     UIEFFECT_NAPI_CHECK_RET_D(status == napi_ok && minArgc <= realArgc && realArgc <= maxArgc, nullptr,
-        UIEFFECT_LOG_E("EffectNapi CreateHaloEffect parsing input fail"));
+        UIEFFECT_LOG_E("EffectNapi CreateCeliaEffect parsing input fail"));
 
-    std::shared_ptr<HaloEffectPara> para = std::make_shared<HaloEffectPara>();
-    UIEFFECT_NAPI_CHECK_RET_D(ParseHaloEffectPara(env, argv[0], para.get()), nullptr,
-        UIEFFECT_LOG_E("EffectNapi CreateHaloEffect fail"));
+    std::shared_ptr<CeliaEffectPara> para = std::make_shared<CeliaEffectPara>();
+    UIEFFECT_NAPI_CHECK_RET_D(ParseCeliaEffectPara(env, argv[0], para.get()), nullptr,
+        UIEFFECT_LOG_E("EffectNapi CreateCeliaEffect fail"));
 
     Mask* useEffectMask = nullptr;
     status = napi_unwrap(env, argv[NUM_1], reinterpret_cast<void**>(&useEffectMask));
     UIEFFECT_NAPI_CHECK_RET_D(status == napi_ok && useEffectMask != nullptr, nullptr,
-        UIEFFECT_LOG_E("EffectNapi CreateHaloEffect useEffectMask napi_unwrap fail"));
+        UIEFFECT_LOG_E("EffectNapi CreateCeliaEffect useEffectMask napi_unwrap fail"));
     para->SetUseEffectMask(useEffectMask->GetMaskPara());
 
     if (realArgc >= NUM_3) {
@@ -1343,17 +1343,17 @@ napi_value EffectNapi::CreateHaloEffect(napi_env env, napi_callback_info info)
 
     // parse selectable para
     if (realArgc == NUM_4) {
-        if (!ParseHaloSelectablePara(env, argv[NUM_3], para.get())) {
-            UIEFFECT_LOG_E("EffectNapi CreateHaloEffect fail");
+        if (!ParseCeliaSelectablePara(env, argv[NUM_3], para.get())) {
+            UIEFFECT_LOG_E("EffectNapi CreateCeliaEffect fail");
         }
     }
 
     VisualEffect* visualEffectObj = nullptr;
     status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&visualEffectObj));
     UIEFFECT_NAPI_CHECK_RET_D(status == napi_ok && visualEffectObj != nullptr, nullptr,
-        UIEFFECT_LOG_E("EffectNapi CreateHaloEffect napi_unwrap fail"));
+        UIEFFECT_LOG_E("EffectNapi CreateCeliaEffect napi_unwrap fail"));
     visualEffectObj->AddPara(para);
-    API_STATS_HISTOGRAM("Arkgraphics2d.UIEffect.haloEffect", 1);
+    API_STATS_HISTOGRAM("Arkgraphics2d.UIEffect.celiaEffect", 1);
     return thisVar;
 }
 

@@ -101,7 +101,7 @@ bool RSOpincManager::OpincGetCanvasNodeSupportFlag(RSRenderNode& node)
         property.NeedFilter() ||
         property.GetUseEffect() ||
         property.HasHarmonium() ||
-        property.HasHalo() ||
+        property.HasCelia() ||
         property.GetColorBlend().has_value() ||
         node.ChildHasVisibleFilter() ||
         node.ChildHasVisibleEffect()) {
@@ -229,8 +229,8 @@ OpincUnsupportType RSOpincManager::GetUnsupportReason(RSRenderNode& node)
     if (property.HasHarmonium()) {
         return OpincUnsupportType::HAS_HARMONIUM;
     }
-    if (property.HasHalo()) {
-        return OpincUnsupportType::HAS_HALO;
+    if (property.HasCelia()) {
+        return OpincUnsupportType::HAS_CELIA;
     }
     if (property.GetColorBlend().has_value()) {
         return OpincUnsupportType::COLOR_BLEND;
