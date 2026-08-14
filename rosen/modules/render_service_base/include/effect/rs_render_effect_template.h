@@ -68,7 +68,9 @@ public:
             case RSNGEffectType::DIRECTION_LIGHT: return "DirectionLight";
             case RSNGEffectType::BEZIER_WARP: return "BezierWarp";
             case RSNGEffectType::COLOR_GRADIENT: return "ColorGradient";
+            case RSNGEffectType::SPIN_BLUR: return "SpinBlur";
             case RSNGEffectType::RIPPLE_MASK: return "RippleMask";
+            case RSNGEffectType::WARPED_RING_MASK: return "WarpedRingMask";
             case RSNGEffectType::DOUBLE_RIPPLE_MASK: return "DoubleRippleMask";
             case RSNGEffectType::PIXEL_MAP_MASK: return "PixelMapMask";
             case RSNGEffectType::CONTOUR_DIAGONAL_FLOW_LIGHT: return "ContourDiagonalFlowLight";

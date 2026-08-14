@@ -29,6 +29,13 @@ DECLARE_MASK(RippleMask, RIPPLE_MASK,
     ADD_PROPERTY_TAG(RippleMask, Offset)
 );
 
+DECLARE_MASK(WarpedRingMask, WARPED_RING_MASK,
+    ADD_PROPERTY_TAG(WarpedRingMask, Center),
+    ADD_PROPERTY_TAG(WarpedRingMask, Radius),
+    ADD_PROPERTY_TAG(WarpedRingMask, Width),
+    ADD_PROPERTY_TAG(WarpedRingMask, Offset)
+);
+
 DECLARE_MASK(PixelMapMask, PIXEL_MAP_MASK,
     ADD_PROPERTY_TAG(PixelMapMask, Src),
     ADD_PROPERTY_TAG(PixelMapMask, Dst),

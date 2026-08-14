@@ -22,6 +22,7 @@
 #include "ui_effect/filter/include/filter_blur_para.h"
 #include "ui_effect/filter/include/filter_blur_bubbles_rise_para.h"
 #include "ui_effect/filter/include/filter_color_gradient_para.h"
+#include "ui_effect/filter/include/filter_spin_blur_para.h"
 #include "ui_effect/filter/include/filter_content_light_para.h"
 #include "ui_effect/filter/include/filter_direction_light_para.h"
 #include "ui_effect/filter/include/filter_displacement_distort_para.h"
@@ -79,6 +80,10 @@ static std::unordered_map<RSNGEffectType, FilterCreator> creatorLUT = {
     },
     {RSNGEffectType::COLOR_GRADIENT, [] {
             return std::make_shared<RSNGColorGradientFilter>();
+        }
+    },
+    {RSNGEffectType::SPIN_BLUR, [] {
+            return std::make_shared<RSNGSpinBlurFilter>();
         }
     },
     {RSNGEffectType::DIRECTION_LIGHT, [] {
@@ -253,6 +258,21 @@ std::shared_ptr<RSNGFilterBase> ConvertColorGradientFilterPara(std::shared_ptr<F
     colorGradientFilter->Setter<ColorGradientStrengthsTag>(colorGradientFilterPara->GetStrengths());
     colorGradientFilter->Setter<ColorGradientMaskTag>(RSNGMaskBase::Create(colorGradientFilterPara->GetMask()));
     return colorGradientFilter;
+}
+
+std::shared_ptr<RSNGFilterBase> ConvertSpinBlurFilterPara(std::shared_ptr<FilterPara> filterPara)
+{
+    auto filter = RSNGFilterBase::Create(RSNGEffectType::SPIN_BLUR);
+    if (filter == nullptr || filterPara == nullptr) {
+        return nullptr;
+    }
+    auto spinBlurFilter = std::static_pointer_cast<RSNGSpinBlurFilter>(filter);
+    auto spinBlurFilterPara = std::static_pointer_cast<SpinBlurPara>(filterPara);
+    spinBlurFilter->Setter<SpinBlurColorsTag>(spinBlurFilterPara->GetColors());
+    spinBlurFilter->Setter<SpinBlurPositionsTag>(spinBlurFilterPara->GetPositions());
+    spinBlurFilter->Setter<SpinBlurStrengthsTag>(spinBlurFilterPara->GetStrengths());
+    spinBlurFilter->Setter<SpinBlurMaskTag>(RSNGMaskBase::Create(spinBlurFilterPara->GetMask()));
+    return spinBlurFilter;
 }
 
 std::shared_ptr<RSNGFilterBase> ConvertDirectionLightFilterPara(std::shared_ptr<FilterPara> filterPara)
@@ -480,6 +500,7 @@ static std::unordered_map<FilterPara::ParaType, FilterConvertor> convertorLUT = 
     { FilterPara::ParaType::EDGE_LIGHT, ConvertEdgeLightFilterPara },
     { FilterPara::ParaType::DISPERSION, ConvertDispersionFilterPara },
     { FilterPara::ParaType::COLOR_GRADIENT, ConvertColorGradientFilterPara },
+    { FilterPara::ParaType::SPIN_BLUR, ConvertSpinBlurFilterPara },
     { FilterPara::ParaType::DIRECTION_LIGHT, ConvertDirectionLightFilterPara },
     { FilterPara::ParaType::MASK_TRANSITION, ConvertMaskTransitionFilterPara },
     { FilterPara::ParaType::VARIABLE_RADIUS_BLUR, ConvertVariableRadiusBlurFilterPara },

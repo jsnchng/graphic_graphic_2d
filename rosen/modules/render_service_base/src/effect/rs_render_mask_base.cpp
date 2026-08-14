@@ -32,6 +32,10 @@ static std::unordered_map<RSNGEffectType, MaskCreator> creatorLUT = {
             return std::make_shared<RSNGRenderRippleMask>();
         }
     },
+    {RSNGEffectType::WARPED_RING_MASK, [] {
+            return std::make_shared<RSNGRenderWarpedRingMask>();
+        }
+    },
     {RSNGEffectType::DOUBLE_RIPPLE_MASK, [] {
             return std::make_shared<RSNGRenderDoubleRippleMask>();
         }

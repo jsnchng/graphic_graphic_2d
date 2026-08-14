@@ -24,6 +24,7 @@
 #include "ui_effect/mask/include/image_mask_para.h"
 #include "ui_effect/mask/include/use_effect_mask_para.h"
 #include "ui_effect/mask/include/wave_disturbance_mask_para.h"
+#include "ui_effect/mask/include/warped_ring_mask_para.h"
 
 #undef LOG_TAG
 #define LOG_TAG "RSNGMaskBase"
@@ -36,6 +37,10 @@ using MaskConvertor = std::function<std::shared_ptr<RSNGMaskBase>(std::shared_pt
 thread_local std::unordered_map<RSNGEffectType, MaskCreator> creatorLUT = {
     {RSNGEffectType::RIPPLE_MASK, [] {
             return std::make_shared<RSNGRippleMask>();
+        }
+    },
+    {RSNGEffectType::WARPED_RING_MASK, [] {
+            return std::make_shared<RSNGWarpedRingMask>();
         }
     },
     {RSNGEffectType::PIXEL_MAP_MASK, [] {
@@ -90,6 +95,21 @@ std::shared_ptr<RSNGMaskBase> ConvertRippleMaskPara(std::shared_ptr<MaskPara> ma
     rippleMask->Setter<RippleMaskCenterTag>(rippleMaskPara->GetCenter());
     rippleMask->Setter<RippleMaskOffsetTag>(rippleMaskPara->GetWidthCenterOffset());
     return rippleMask;
+}
+
+std::shared_ptr<RSNGMaskBase> ConvertWarpedRingMaskPara(std::shared_ptr<MaskPara> maskPara)
+{
+    auto mask = RSNGMaskBase::Create(RSNGEffectType::WARPED_RING_MASK);
+    if (mask == nullptr) {
+        return nullptr;
+    }
+    auto warpedRingMask = std::static_pointer_cast<RSNGWarpedRingMask>(mask);
+    auto warpedRingMaskPara = std::static_pointer_cast<WarpedRingMaskPara>(maskPara);
+    warpedRingMask->Setter<WarpedRingMaskRadiusTag>(warpedRingMaskPara->GetRadius());
+    warpedRingMask->Setter<WarpedRingMaskWidthTag>(warpedRingMaskPara->GetWidth());
+    warpedRingMask->Setter<WarpedRingMaskCenterTag>(warpedRingMaskPara->GetCenter());
+    warpedRingMask->Setter<WarpedRingMaskOffsetTag>(warpedRingMaskPara->GetWidthCenterOffset());
+    return warpedRingMask;
 }
 
 std::shared_ptr<RSNGMaskBase> ConvertPixelMapMaskPara(std::shared_ptr<MaskPara> maskPara)
@@ -184,6 +204,7 @@ std::shared_ptr<RSNGMaskBase> ConvertUseEffectMaskPara(std::shared_ptr<MaskPara>
 
 thread_local std::unordered_map<MaskPara::Type, MaskConvertor> convertorLUT = {
     { MaskPara::Type::RIPPLE_MASK, ConvertRippleMaskPara },
+    { MaskPara::Type::WARPED_RING_MASK, ConvertWarpedRingMaskPara },
     { MaskPara::Type::PIXEL_MAP_MASK, ConvertPixelMapMaskPara },
     { MaskPara::Type::RADIAL_GRADIENT_MASK, ConvertRadialGradientMaskPara },
     { MaskPara::Type::WAVE_GRADIENT_MASK, ConvertWaveGradientMaskPara },

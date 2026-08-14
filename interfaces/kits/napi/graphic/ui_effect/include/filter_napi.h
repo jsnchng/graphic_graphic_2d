@@ -38,6 +38,7 @@
 #include "filter/include/filter_mask_transition_para.h"
 #include "filter/include/filter_pixel_stretch_para.h"
 #include "filter/include/filter_radius_gradient_blur_para.h"
+#include "filter/include/filter_spin_blur_para.h"
 #include "filter/include/filter_water_ripple_para.h"
 #include "filter/include/filter_variable_radius_blur_para.h"
 
@@ -77,6 +78,7 @@ private:
     static napi_value SetRadiusGradientBlurPara(napi_env env, napi_callback_info info);
     static napi_value SetDistort(napi_env env, napi_callback_info info);
     static napi_value SetColorGradient(napi_env env, napi_callback_info info);
+    static napi_value SetSpinBlur(napi_env env, napi_callback_info info);
     static napi_value SetDisplacementDistort(napi_env env, napi_callback_info info);
     static napi_value SetEdgeLight(napi_env env, napi_callback_info info);
     static napi_value SetMaskDirectionLight(napi_env env, napi_callback_info info);

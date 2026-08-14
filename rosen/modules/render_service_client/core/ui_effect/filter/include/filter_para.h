@@ -76,6 +76,7 @@ public:
         HEAT_DISTORTION,
         BLUR_BUBBLES_RISE,
         MOTION_BLUR,
+        SPIN_BLUR,
     };
 
     static constexpr size_t UNMARSHALLING_MAX_VECTOR_SIZE = 65535;

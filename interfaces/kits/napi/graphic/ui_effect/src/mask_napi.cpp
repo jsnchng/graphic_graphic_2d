@@ -100,6 +100,7 @@ napi_value MaskNapi::Init(napi_env env, napi_value exports)
     RegisterMaskParaUnmarshallingCallback();
     napi_property_descriptor static_prop[] = {
         DECLARE_NAPI_STATIC_FUNCTION("createRippleMask", CreateRippleMask),
+        DECLARE_NAPI_STATIC_FUNCTION("createWarpedRingMask", CreateWarpedRingMask),
         DECLARE_NAPI_STATIC_FUNCTION("createRadialGradientMask", CreateRadialGradientMask),
         DECLARE_NAPI_STATIC_FUNCTION("createPixelMapMask", CreatePixelMapMask),
         DECLARE_NAPI_STATIC_FUNCTION("createWaveGradientMask", CreateWaveGradientMask),
@@ -425,6 +426,31 @@ napi_value MaskNapi::CreateRippleMask(napi_env env, napi_callback_info info)
     UIEFFECT_NAPI_CHECK_RET_D(ParseRippleMask(env, argv, maskPara, realArgc), nullptr,
         MASK_LOG_E("MaskNapi CreateRippleMask parsing mask input fail."));
     API_STATS_HISTOGRAM("Arkgraphics2d.Mask.createRippleMask", 1);
+    return Create(env, maskPara);
+}
+
+napi_value MaskNapi::CreateWarpedRingMask(napi_env env, napi_callback_info info)
+{
+    if (!UIEffectNapiUtils::IsSystemApp()) {
+        MASK_LOG_E("MaskNapi CreateWarpedRingMask failed, is not system app");
+        napi_throw_error(env, std::to_string(ERR_NOT_SYSTEM_APP).c_str(),
+            "MaskNapi CreateWarpedRingMask failed, is not system app");
+        return nullptr;
+    }
+    const size_t requireMinArgc = NUM_3;
+    const size_t requireMaxArgc = NUM_4;
+    size_t realArgc = requireMaxArgc;
+    napi_value argv[requireMaxArgc];
+    napi_value thisVar = nullptr;
+    napi_status status;
+    UIEFFECT_JS_ARGS(env, info, status, realArgc, argv, thisVar);
+    UIEFFECT_NAPI_CHECK_RET_D(status == napi_ok && requireMinArgc <= realArgc && realArgc <= requireMaxArgc, nullptr,
+        MASK_LOG_E("MaskNapi CreateWarpedRingMask parsing input fail."));
+
+    auto maskPara = std::make_shared<WarpedRingMaskPara>();
+    UIEFFECT_NAPI_CHECK_RET_D(ParseRippleMask(env, argv, maskPara, realArgc), nullptr,
+        MASK_LOG_E("MaskNapi CreateWarpedRingMask parsing mask input fail."));
+    API_STATS_HISTOGRAM("Arkgraphics2d.Mask.createWarpedRingMask", 1);
     return Create(env, maskPara);
 }
 
