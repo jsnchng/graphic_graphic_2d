@@ -882,8 +882,8 @@ napi_value FilterNapi::SetFlyOut(napi_env env, napi_callback_info info)
     return thisVar;
 }
 
-bool FilterNapi::GetColorGradientArray(napi_env env, napi_value* argValue,
-    const std::shared_ptr<ColorGradientPara>& para, uint32_t arraySize)
+bool FilterNapi::GetColorGradientArray(napi_env env, napi_value* argValue, std::shared_ptr<ColorGradientPara>& para,
+    uint32_t arraySize)
 {
     std::vector<float> colorValue;
     std::vector<float> posValue;
@@ -1014,7 +1014,7 @@ napi_value FilterNapi::SetSpinBlur(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    auto para = std::make_shared<SpinBlurPara>();
+    std::shared_ptr<ColorGradientPara> para = std::make_shared<SpinBlurPara>();
     UIEFFECT_NAPI_CHECK_RET_D(GetColorGradientArray(env, argValue, para, arraySizeColor), nullptr,
         FILTER_LOG_E("FilterNapi SetSpinBlur parsing array fail"));
     if (realArgc == maxArgc) {
