@@ -55,6 +55,13 @@ DECLARE_FILTER(EdgeLight, EDGE_LIGHT,
     ADD_PROPERTY_TAG(EdgeLight, UseRawColor)
 );
 
+DECLARE_FILTER(SpinBlur, SPIN_BLUR,
+    ADD_PROPERTY_TAG(SpinBlur, Colors),
+    ADD_PROPERTY_TAG(SpinBlur, Positions),
+    ADD_PROPERTY_TAG(SpinBlur, Strengths),
+    ADD_PROPERTY_TAG(SpinBlur, Mask)
+);
+
 DECLARE_FILTER(Dispersion, DISPERSION,
     ADD_PROPERTY_TAG(Dispersion, Mask),
     ADD_PROPERTY_TAG(Dispersion, Opacity),

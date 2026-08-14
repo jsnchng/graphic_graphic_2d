@@ -22,6 +22,7 @@
 #include "ui_effect/mask/include/use_effect_mask_para.h"
 #include "ui_effect/mask/include/wave_disturbance_mask_para.h"
 #include "ui_effect/mask/include/wave_gradient_mask_para.h"
+#include "ui_effect/mask/include/warped_ring_mask_para.h"
 #include "ui_effect/property/include/rs_ui_mask_base.h"
 #include "ui_effect/property/include/rs_ui_property_tag.h"
 
@@ -38,6 +39,18 @@ std::shared_ptr<MaskPara> ConvertRippleMaskToPara(const RSNGMaskBase& mask)
     para->SetRadius(rippleMask.Getter<RippleMaskRadiusTag>()->Get());
     para->SetWidth(rippleMask.Getter<RippleMaskWidthTag>()->Get());
     para->SetWidthCenterOffset(rippleMask.Getter<RippleMaskOffsetTag>()->Get());
+    return para;
+}
+
+std::shared_ptr<MaskPara> ConvertWarpedRingMaskToPara(const RSNGMaskBase& mask)
+{
+    const auto& warpedRingMask = static_cast<const RSNGWarpedRingMask&>(mask);
+    auto para = std::make_shared<WarpedRingMaskPara>();
+    Vector2f center = warpedRingMask.Getter<WarpedRingMaskCenterTag>()->Get();
+    para->SetCenter(center);
+    para->SetRadius(warpedRingMask.Getter<WarpedRingMaskRadiusTag>()->Get());
+    para->SetWidth(warpedRingMask.Getter<WarpedRingMaskWidthTag>()->Get());
+    para->SetWidthCenterOffset(warpedRingMask.Getter<WarpedRingMaskOffsetTag>()->Get());
     return para;
 }
 
@@ -121,6 +134,7 @@ std::shared_ptr<MaskPara> RSNGMaskToParaHelper::ConvertMaskToPara(std::shared_pt
     using MaskToParaFunc = std::function<std::shared_ptr<MaskPara>(const RSNGMaskBase&)>;
     static std::unordered_map<RSNGEffectType, MaskToParaFunc> s_maskToParaLUT = {
         { RSNGEffectType::RIPPLE_MASK, ConvertRippleMaskToPara },
+        { RSNGEffectType::WARPED_RING_MASK, ConvertWarpedRingMaskToPara },
         { RSNGEffectType::RADIAL_GRADIENT_MASK, ConvertRadialGradientMaskToPara },
         { RSNGEffectType::PIXEL_MAP_MASK, ConvertPixelMapMaskToPara },
         { RSNGEffectType::WAVE_GRADIENT_MASK, ConvertWaveGradientMaskToPara },

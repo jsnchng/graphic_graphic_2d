@@ -223,6 +223,7 @@ napi_value FilterNapi::CreateFilter(napi_env env, napi_callback_info info)
         DECLARE_NAPI_FUNCTION("waterRipple", SetWaterRipple),
         DECLARE_NAPI_FUNCTION("flyInFlyOutEffect", SetFlyOut),
         DECLARE_NAPI_FUNCTION("colorGradient", SetColorGradient),
+        DECLARE_NAPI_FUNCTION("spinBlur", SetSpinBlur),
         DECLARE_NAPI_FUNCTION("distort", SetDistort),
         DECLARE_NAPI_FUNCTION("radiusGradientBlur", SetRadiusGradientBlurPara),
         DECLARE_NAPI_FUNCTION("displacementDistort", SetDisplacementDistort),
@@ -881,8 +882,8 @@ napi_value FilterNapi::SetFlyOut(napi_env env, napi_callback_info info)
     return thisVar;
 }
 
-bool FilterNapi::GetColorGradientArray(napi_env env, napi_value* argValue, std::shared_ptr<ColorGradientPara>& para,
-    uint32_t arraySize)
+bool FilterNapi::GetColorGradientArray(napi_env env, napi_value* argValue,
+    const std::shared_ptr<ColorGradientPara>& para, uint32_t arraySize)
 {
     std::vector<float> colorValue;
     std::vector<float> posValue;
@@ -977,6 +978,59 @@ napi_value FilterNapi::SetColorGradient(napi_env env, napi_callback_info info)
     filterObj->AddPara(para);
 
     API_STATS_HISTOGRAM("Arkgraphics2d.Filter.colorGradient", 1);
+    return thisVar;
+}
+
+napi_value FilterNapi::SetSpinBlur(napi_env env, napi_callback_info info)
+{
+    if (!UIEffectNapiUtils::IsSystemApp()) {
+        FILTER_LOG_E("SetSpinBlur failed");
+        napi_throw_error(env, std::to_string(ERR_NOT_SYSTEM_APP).c_str(),
+            "FilterNapi spinBlur failed, is not system app");
+        return nullptr;
+    }
+
+    napi_status status;
+    napi_value thisVar = nullptr;
+    const size_t maxArgc = NUM_4;
+    const size_t minArgc = NUM_3;
+    size_t realArgc = maxArgc;
+    napi_value argValue[maxArgc] = {0};
+    UIEFFECT_JS_ARGS(env, info, status, realArgc, argValue, thisVar);
+    UIEFFECT_NAPI_CHECK_RET_D(status == napi_ok && minArgc <= realArgc && realArgc <= maxArgc, nullptr,
+        FILTER_LOG_E("FilterNapi SetSpinBlur parsing input fail"));
+
+    uint32_t arraySizeColor = 0;
+    uint32_t arraySizePos = 0;
+    uint32_t arraySizeStrength = 0;
+    if (!IsArrayForNapiValue(env, argValue[NUM_0], arraySizeColor) ||
+        !IsArrayForNapiValue(env, argValue[NUM_1], arraySizePos) ||
+        !IsArrayForNapiValue(env, argValue[NUM_2], arraySizeStrength)) {
+        FILTER_LOG_E("SetSpinBlur get args fail, not array");
+        return nullptr;
+    }
+    if (arraySizeColor != arraySizePos || arraySizeColor != arraySizeStrength || arraySizeStrength > NUM_12) {
+        FILTER_LOG_E("SetSpinBlur param Error");
+        return nullptr;
+    }
+
+    auto para = std::make_shared<SpinBlurPara>();
+    UIEFFECT_NAPI_CHECK_RET_D(GetColorGradientArray(env, argValue, para, arraySizeColor), nullptr,
+        FILTER_LOG_E("FilterNapi SetSpinBlur parsing array fail"));
+    if (realArgc == maxArgc) {
+        Mask* mask = nullptr;
+        status = napi_unwrap_s(env, argValue[NUM_3], &MASK_NAPI_TYPE_TAG, reinterpret_cast<void**>(&mask));
+        UIEFFECT_NAPI_CHECK_RET_D(status == napi_ok && mask != nullptr, nullptr,
+            FILTER_LOG_E("FilterNapi SetSpinBlur napi_unwrap mask fail"));
+        para->SetMask(mask->GetMaskPara());
+    }
+
+    Filter* filterObj = nullptr;
+    status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&filterObj));
+    UIEFFECT_NAPI_CHECK_RET_D(status == napi_ok && filterObj != nullptr, nullptr,
+        FILTER_LOG_E("FilterNapi SetSpinBlur napi_unwrap fail"));
+    filterObj->AddPara(para);
+    API_STATS_HISTOGRAM("Arkgraphics2d.Filter.spinBlur", 1);
     return thisVar;
 }
 

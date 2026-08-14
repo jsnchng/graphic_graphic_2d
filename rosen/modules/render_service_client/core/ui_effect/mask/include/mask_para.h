@@ -35,6 +35,7 @@ public:
         WAVE_DISTURBANCE_MASK,
         IMAGE_MASK,
         USE_EFFECT_MASK,
+        WARPED_RING_MASK,
     };
 
     static constexpr size_t UNMARSHALLING_MAX_VECTOR_SIZE = 65535;
